@@ -1,16 +1,15 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-__author__ = 'jinyang'
 
 from random import Random
 
 def codeGenerator(number, codeLength = 8):
-    print '**** Code Generator ****'
-    codeFile = open('codes.txt', 'w')
+    print("**** Code Generator Start****")
+    codeFile = open('/workspaces/wenzzel/python-master/ailurus1991/0001/codes.txt', 'w')
     if number <= 0:
         return 'invalid number of codes'
     else:
-        chars = 'abcdefghijklmnopgrstuvwxyzABCDEFGHIJKLMNOPGRSTUVWXYZ1234567890'
+        chars = "abcdefghijklmnopgrstuvwxyzABCDEFGHIJKLMNOPGRSTUVWXYZ1234567890"
         random = Random()
         for j in range(1, number+1):
             str = ''
@@ -19,4 +18,5 @@ def codeGenerator(number, codeLength = 8):
                 str = str + chars[index-1]
             codeFile.write(str+'\n')
 
-print codeGenerator(200)
+print(codeGenerator(50))
+print("**** Code Generator End****")

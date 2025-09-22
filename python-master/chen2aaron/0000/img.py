@@ -28,15 +28,32 @@ class AddNumToPic(object):
     def draw_text(self, str, color, ttf):
         xSize, ySize = self.img.size
         fontSize = min(xSize, ySize) // 11
-        position = (0.9 * xSize, 0.1 * ySize - fontSize)
+        # Ensure position uses integer coordinates for PIL compatibility
+        position = (int(0.9 * xSize), int(0.1 * ySize - fontSize))
         draw = ImageDraw.Draw(self.img)
         draw.text(position, str, fill=color, font=ttf)
         self.img.show()
         self.img.save(str + "number" + '.png')
         return True
 
+import sys
+import os
+
 if __name__ == '__main__':
-    pic = AddNumToPic()
+    # '4100' is an example notification count; replace or configure as needed
+    pic.draw_text('4100', 'red', pic.font)
     pic.open('img.png')
-    pic.set_font('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 80)
+    # Cross-platform font path detection
+    if sys.platform.startswith('win'):
+        font_path = "C:\\Windows\\Fonts\\Arial.ttf"
+    elif sys.platform == "darwin":
+        font_path = "/Library/Fonts/Arial.ttf"
+    else:
+        font_path = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+    if not os.path.exists(font_path):
+        font_path = None  # fallback to default font
+    if font_path:
+        pic.set_font(font_path, 80)
+    else:
+        pic.font = ImageFont.load_default()
     pic.draw_text('4100', 'red', pic.font)
